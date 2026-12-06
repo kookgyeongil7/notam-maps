@@ -293,7 +293,7 @@
     if (cards[n.id]) {
       Object.keys(cards).forEach(function (id) { cards[id].classList.remove("selected"); });
       cards[n.id].classList.add("selected");
-      if (opts.fromMap) {
+      if (opts.fromMap && !isMobile()) {
         cards[n.id].scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     }
