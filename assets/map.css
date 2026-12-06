@@ -251,9 +251,10 @@ body { padding-bottom: env(safe-area-inset-bottom); }
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
 }
 .leaflet-popup.nt-popup .leaflet-popup-content {
-  margin: 11px 13px;
+  margin: 11px 14px 12px;
   line-height: 1.45;
-  width: auto !important;
+  min-width: 190px;
+  white-space: normal;
 }
 .leaflet-popup.nt-popup .leaflet-popup-tip {
   background: rgba(13, 20, 33, 0.97);
