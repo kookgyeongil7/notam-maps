@@ -92,7 +92,7 @@
     minZoom: 3,
     maxZoom: 13,
     worldCopyJump: true,
-    zoomSnap: 0.5
+    zoomSnap: 0.25
   });
 
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -335,15 +335,15 @@
 
   function resetView() {
     clearSelection();
-    map.fitBounds(routeBounds, { padding: [26, 26] });
+    map.fitBounds(routeBounds, { padding: [20, 20] });
   }
 
   /* ---------------- start ---------------- */
   setFilter("all");
-  map.fitBounds(routeBounds, { padding: [26, 26] });
+  map.fitBounds(routeBounds, { padding: [20, 20] });
 
   // 레이아웃이 확정된 뒤 한 번 더 맞춘다(모바일 주소창·데스크톱 그리드 높이 반영)
-  function fitRoute() { map.invalidateSize(); map.fitBounds(routeBounds, { padding: [26, 26] }); }
+  function fitRoute() { map.invalidateSize(); map.fitBounds(routeBounds, { padding: [20, 20] }); }
   setTimeout(fitRoute, 150);
   window.addEventListener("load", function () { setTimeout(fitRoute, 50); });
 
