@@ -330,7 +330,7 @@
     renderList();
   }
 
-  var routeBounds = L.latLngBounds(routePts);
+  var routeBounds = L.latLngBounds(routePts).pad(0.04);
   if (data.alternate) routeBounds.extend([data.alternate.lat, data.alternate.lon]);
 
   function resetView() {
