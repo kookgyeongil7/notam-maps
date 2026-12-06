@@ -341,7 +341,15 @@
   /* ---------------- start ---------------- */
   setFilter("all");
   map.fitBounds(routeBounds, { padding: [26, 26] });
-  setTimeout(function () { map.invalidateSize(); }, 120);
 
-  window.addEventListener("resize", function () { map.invalidateSize(); });
+  // 레이아웃이 확정된 뒤 한 번 더 맞춘다(모바일 주소창·데스크톱 그리드 높이 반영)
+  function fitRoute() { map.invalidateSize(); map.fitBounds(routeBounds, { padding: [26, 26] }); }
+  setTimeout(fitRoute, 150);
+  window.addEventListener("load", function () { setTimeout(fitRoute, 50); });
+
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { map.invalidateSize(); }, 150);
+  });
 })();
