@@ -44,7 +44,7 @@
         '<div class="list-head"><span>NOTAM 3 구역 목록</span>' +
           '<span class="list-count" id="listCount"></span></div>' +
         '<div class="list" id="list"></div>' +
-        '<div class="foot">출처: KOREAN AIR NOTAM PACKAGE 3 · PRINTED 06DEC26 1201Z<br>' +
+        '<div class="foot">' + (data.footer ? esc(data.footer) : "출처: KOREAN AIR NOTAM PACKAGE 3") + "<br>" +
           "지도 © OpenStreetMap contributors · Leaflet 1.9.4</div>" +
       "</section>" +
     "</div>";
@@ -119,6 +119,13 @@
       { color: "#cbd5e1", weight: 1.6, opacity: 0.85, dashArray: "5 5" }
     ).addTo(map);
     altLine.bindTooltip(data.alternate.name, { permanent: true, direction: "right", className: "altn-label" });
+  }
+
+  // 3% ERA 공항
+  if (data.era) {
+    L.circleMarker([data.era.lat, data.era.lon], {
+      radius: 5, color: "#a78bfa", weight: 1.6, fillColor: "#a78bfa", fillOpacity: 0.55
+    }).addTo(map).bindTooltip(data.era.name, { permanent: true, direction: "left", className: "altn-label" });
   }
 
   // 웨이포인트
